@@ -1,0 +1,32 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Foundations/Design Principles" />
+
+# Design Principles
+
+Liquid Design System が大切にする価値観。個別判断に迷ったときの拠り所。
+
+## 1. Clarity over Cleverness
+
+- 状態や意図がひと目で読めることを優先する。装飾的な凝った演出より、行動の選択肢が明確であることを上位に置く。
+- 例: ボタンの破壊的アクションには `destructive` variant を必ず使う。アンビバレントなアイコン単独表現を避ける。
+
+## 2. Tokens First
+
+- カラー / タイポ / スペーシング / radius / shadow は **必ずトークン経由**で扱う。生のカラーコードや px 値を直書きしない。
+- Figma Variables を Single Source of Design Truth として、コード側 (`@liquid/tokens`) は受け側に徹する。
+
+## 3. Accessibility by Default
+
+- WCAG 2.2 AA を最低水準とし、Storybook の addon-a11y で違反 0 を維持する。
+- フォーカスリング / aria 属性 / 色コントラスト を後付けでなく初期から組み込む。
+
+## 4. Composable, Not Monolithic
+
+- 大きなブラックボックス・コンポーネントを作らない。プリミティブ (Button / Input 等) を組み合わせて Pattern を作る。
+- shadcn のコピー型 (生 ts/tsx をリポ内に保持) という選択は、必要なら直接編集できる柔軟性のため。
+
+## 5. Single Source, Many Surfaces
+
+- ひとつの定義 (Figma Variables → `@liquid/tokens`) が Storybook / Next.js / 将来のメール HTML に至るまで波及する。
+- 複製が見つかったら、SSOT に戻すリファクタを優先する。

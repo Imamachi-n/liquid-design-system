@@ -141,3 +141,15 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Turborepo
+.turbo/
+
+# Storybook
+storybook-static/
+
+# Claude Code (local-only secrets)
+.claude/settings.local.json
+
+# macOS
+.DS_Store

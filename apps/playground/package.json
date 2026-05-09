@@ -1,0 +1,31 @@
+{
+  "name": "@liquid/playground",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --turbopack -p 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "oxlint .",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf .next .turbo node_modules *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@liquid/tokens": "workspace:*",
+    "@liquid/ui": "workspace:*",
+    "lucide-react": "^0.468.0",
+    "next": "^15.1.0",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@liquid/tsconfig": "workspace:*",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

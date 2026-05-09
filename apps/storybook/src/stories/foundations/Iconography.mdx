@@ -1,0 +1,65 @@
+import { Meta } from "@storybook/blocks";
+import * as Icons from "lucide-react";
+
+<Meta title="Foundations/Iconography" />
+
+# Iconography
+
+[Lucide](https://lucide.dev/) アイコンライブラリ (`lucide-react`) を採用。`components.json` の `iconLibrary: "lucide"` で shadcn add 時にも自動で取り込まれる。
+
+## サイズ規約
+
+| Class | Pixel | 用途 |
+| --- | --- | --- |
+| `size-3` | 12px | コンパクト UI、バッジ内 |
+| `size-4` | 16px | 標準ボタン内 (`Button` のデフォルト svg size) |
+| `size-5` | 20px | 入力フィールド付随、リンク |
+| `size-6` | 24px | カード見出し横、navigation |
+| `size-8` | 32px | hero 内のアクセント |
+
+## カラー
+
+アイコンは原則 `currentColor`。親要素の `text-*` ユーティリティに追従させる。`text-muted-foreground` や `text-destructive` を組み合わせて状態を表現する。
+
+## サンプル
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: 16 }}>
+  {[
+    "Check",
+    "X",
+    "AlertTriangle",
+    "Info",
+    "Plus",
+    "Minus",
+    "ChevronRight",
+    "ChevronDown",
+    "Search",
+    "Settings",
+    "User",
+    "LogOut",
+  ].map((name) => {
+    const Icon = Icons[name];
+    return (
+      <div
+        key={name}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 8,
+          padding: 12,
+          border: "1px solid var(--border)",
+          borderRadius: "var(--radius)",
+          color: "var(--foreground)",
+          fontFamily: "ui-monospace, SFMono-Regular, monospace",
+          fontSize: 12,
+        }}
+      >
+        <Icon size={24} />
+        <span>{name}</span>
+      </div>
+    );
+  })}
+</div>
+
+> 全 1500+ アイコンは [lucide.dev/icons](https://lucide.dev/icons/) で検索可能。

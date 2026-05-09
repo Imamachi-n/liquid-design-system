@@ -1,0 +1,36 @@
+{
+  "name": "liquid-design-system",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Liquid Design System — pnpm + Turborepo monorepo (shadcn/ui + Storybook + Figma Code Connect + Next.js)",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20.11.0",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel --filter=\"@liquid/*\"",
+    "build": "turbo run build --filter=\"@liquid/*\"",
+    "typecheck": "turbo run typecheck --filter=\"@liquid/*\"",
+    "test": "turbo run test --filter=\"@liquid/*\"",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,md,mdx,json,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,mdx,json,css}\"",
+    "storybook": "turbo run storybook --filter=@liquid/storybook",
+    "storybook:build": "turbo run build --filter=@liquid/storybook",
+    "playground": "turbo run dev --filter=@liquid/playground",
+    "ui:add": "pnpm --filter @liquid/ui dlx shadcn@latest add",
+    "figma:publish": "pnpm --filter @liquid/ui figma:publish",
+    "figma:publish:dry": "pnpm --filter @liquid/ui figma:publish:dry",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@liquid/prettier-config": "workspace:*",
+    "oxlint": "^0.15.0",
+    "prettier": "^3.4.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2"
+  },
+  "prettier": "@liquid/prettier-config"
+}

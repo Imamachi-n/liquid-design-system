@@ -1,0 +1,43 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Foundations/Radius" />
+
+# Radius
+
+`--radius` (デフォルト 0.625rem = 10px) を基点とした 4 段階。Tailwind の `rounded-{sm|md|lg|xl}` ユーティリティから参照される。
+
+| Class | Calculation | Pixel | 用途 |
+| --- | --- | --- | --- |
+| `rounded-sm` | `calc(var(--radius) - 4px)` | 6px | バッジ、タグ |
+| `rounded-md` | `calc(var(--radius) - 2px)` | 8px | ボタン、入力フィールド |
+| `rounded-lg` | `var(--radius)` | 10px | カード |
+| `rounded-xl` | `calc(var(--radius) + 4px)` | 14px | モーダル、シート |
+
+## Visualization
+
+<div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+  {[
+    { class: "rounded-sm", value: "calc(var(--radius) - 4px)", label: "sm" },
+    { class: "rounded-md", value: "calc(var(--radius) - 2px)", label: "md" },
+    { class: "rounded-lg", value: "var(--radius)", label: "lg" },
+    { class: "rounded-xl", value: "calc(var(--radius) + 4px)", label: "xl" },
+  ].map(({ class: c, value, label }) => (
+    <div
+      key={c}
+      style={{
+        width: 96,
+        height: 96,
+        background: "var(--secondary)",
+        color: "var(--secondary-foreground)",
+        borderRadius: value,
+        display: "grid",
+        placeItems: "center",
+        fontFamily: "ui-monospace, SFMono-Regular, monospace",
+        fontSize: 14,
+        fontWeight: 600,
+      }}
+    >
+      {label}
+    </div>
+  ))}
+</div>

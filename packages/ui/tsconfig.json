@@ -1,0 +1,13 @@
+{
+  "extends": "@liquid/tsconfig/react-library.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "paths": {
+      "@liquid/ui/*": ["./src/*"],
+      "@liquid/tokens": ["../tokens/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": ["node_modules", "dist", ".turbo"]
+}

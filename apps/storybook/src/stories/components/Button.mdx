@@ -1,0 +1,32 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Components/Button/Usage" />
+
+# Button — Usage
+
+## When to use
+
+- ユーザーが**実行する**動作 (送信、保存、追加など) のトリガー。
+- ナビゲーション目的の場合は `link` variant、または `<a>` を直接利用する。
+
+## Variants
+
+| Variant | 用途 |
+| --- | --- |
+| `default` | 主要なアクション。1 画面に 1 つを基本。 |
+| `secondary` | 副次的なアクション。`default` と隣接して使う。 |
+| `outline` | 中立的なアクション。色面を控えめにしたい場合。 |
+| `ghost` | toolbar、行内の補助アクション。 |
+| `link` | テキストリンク的な使い方。アンカーが本来の場所にあるべき場合のみ。 |
+| `destructive` | 削除など破壊的なアクション。confirm を伴うことが多い。 |
+
+## Do / Don't
+
+- ✅ アイコン + テキストの場合、テキストを必ず付ける (例外: ツールバー / 明確な慣習があるアイコン)。
+- ✅ `aria-label` を icon-only ボタンには必ず付ける。
+- ❌ 同一画面に `default` を 2 つ以上並べない。
+- ❌ `link` variant でナビゲーションを表現する場合、ハッシュ URL や `#` を href に使わない。`<a>` への置き換えを検討。
+
+## With icon
+
+`asChild` で他の要素に変身させたい場合は `radix-ui` の `Slot.Root` 経由で実現。

@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+`--font-sans` (本文・UI) と `--font-mono` (コード) の 2 family を CSS 変数で管理。Tailwind の `font-sans` / `font-mono` ユーティリティから参照される。
+
+## Scale
+
+Tailwind v4 の標準 size スケールをそのまま使用。命名はセマンティック (heading-lg 等) ではなく、Tailwind ユーティリティ (`text-xs` … `text-5xl`) に合わせる。
+
+| Class | Pixel (rem) | 用途 |
+| --- | --- | --- |
+| `text-xs` | 12px (0.75rem) | アシスト文 / バッジ |
+| `text-sm` | 14px (0.875rem) | UI 本文 / フォームラベル |
+| `text-base` | 16px (1rem) | 本文 |
+| `text-lg` | 18px (1.125rem) | 強調本文 |
+| `text-xl` | 20px (1.25rem) | カード見出し |
+| `text-2xl` | 24px (1.5rem) | セクション見出し |
+| `text-3xl` | 30px (1.875rem) | ページ見出し |
+| `text-4xl` | 36px (2.25rem) | ヒーロー |
+| `text-5xl` | 48px (3rem) | ランディング |
+
+## Weights
+
+`font-normal` / `font-medium` / `font-semibold` / `font-bold` の 4 段階。装飾的な light や black は使わない。
+
+## Live preview
+
+<div style={{ display: "flex", flexDirection: "column", gap: 12, fontFamily: "var(--font-sans), ui-sans-serif, system-ui, sans-serif" }}>
+  <div style={{ fontSize: "0.75rem" }}>text-xs — UIコピー、補助テキスト</div>
+  <div style={{ fontSize: "0.875rem" }}>text-sm — フォームラベル、UI本文</div>
+  <div style={{ fontSize: "1rem" }}>text-base — 本文の標準サイズ</div>
+  <div style={{ fontSize: "1.125rem", fontWeight: 500 }}>text-lg medium — 強調本文</div>
+  <div style={{ fontSize: "1.25rem", fontWeight: 600 }}>text-xl semibold — カード見出し</div>
+  <div style={{ fontSize: "1.5rem", fontWeight: 600 }}>text-2xl semibold — セクション見出し</div>
+  <div style={{ fontSize: "1.875rem", fontWeight: 700 }}>text-3xl bold — ページ見出し</div>
+</div>

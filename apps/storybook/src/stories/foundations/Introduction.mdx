@@ -1,0 +1,32 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Foundations/Introduction" />
+
+# Liquid Design System
+
+shadcn/ui ベースのアプリケーションデザインシステム。Figma UI Kit ([@shadcn/ui components with variables & Tailwind classes](https://www.figma.com/community/file/1342715840824755935)) を起点に、Tailwind v4 と React 19 / Next.js 15 で実装する。
+
+## 構成
+
+| パッケージ / アプリ | 役割 |
+| --- | --- |
+| `@liquid/tokens` | Tailwind v4 トークン定義 (CSS-first `@theme inline`)、Figma Variables との 1:1 同期 |
+| `@liquid/ui` | shadcn/ui 派生のコンポーネント、Figma Code Connect マッピング同居 |
+| `@liquid/storybook` | 本ドキュメント (Foundations / Components / Patterns) |
+| `@liquid/playground` | Next.js 15 検証アプリ |
+
+## ドキュメント階層
+
+- **Foundations** — デザイン原則と各種トークン (Color / Typography / Spacing / Radius / Shadow / Iconography)
+- **Components** — 個別コンポーネントの API・バリエーション・do/don't
+- **Patterns** — 複数コンポーネントを組み合わせた実例 (Form Layout, Empty State 等)
+
+## 主要コマンド
+
+```bash
+pnpm dev               # Storybook + playground 並列起動
+pnpm storybook         # http://localhost:6006
+pnpm playground        # http://localhost:3000
+pnpm ui:add <name>     # shadcn コンポーネント追加
+pnpm figma:publish:dry # Code Connect 検証
+```

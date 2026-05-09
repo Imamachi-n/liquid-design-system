@@ -1,0 +1,50 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Foundations/Shadow" />
+
+# Shadow
+
+elevation を表現する shadow トークン。Tailwind v4 の標準 shadow ユーティリティをそのまま使う方針 (独自トークン化はしない)。
+
+| Class | 用途 |
+| --- | --- |
+| `shadow-xs` | 浮きすぎないボタンの境界補助 |
+| `shadow-sm` | 軽い card |
+| `shadow-md` | drop down / popover |
+| `shadow-lg` | modal / dialog |
+| `shadow-xl` | sheet / drawer |
+| `shadow-2xl` | landing 用ヒーロー |
+
+## Visualization
+
+<div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
+  {["xs", "sm", "md", "lg", "xl", "2xl"].map((size) => (
+    <div
+      key={size}
+      style={{
+        width: 120,
+        height: 80,
+        background: "var(--card)",
+        color: "var(--card-foreground)",
+        borderRadius: "var(--radius)",
+        display: "grid",
+        placeItems: "center",
+        fontFamily: "ui-monospace, SFMono-Regular, monospace",
+        fontSize: 13,
+        fontWeight: 600,
+        boxShadow: ({
+          xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+          sm: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+          md: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+          lg: "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+          xl: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+          "2xl": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        })[size],
+      }}
+    >
+      shadow-{size}
+    </div>
+  ))}
+</div>
+
+> Figma UI Kit の Effect スタイルと CSS の shadow ユーティリティで値が一致するように、Variable 同期時にチェックする。

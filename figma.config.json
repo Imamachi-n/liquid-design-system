@@ -1,0 +1,16 @@
+{
+  "codeConnect": {
+    "include": ["packages/ui/src/components/**/*.figma.tsx"],
+    "exclude": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/.next/**",
+      "**/.turbo/**",
+      "**/storybook-static/**"
+    ],
+    "parser": "react",
+    "importPaths": {
+      "packages/ui/src/components/ui/*": "@liquid/ui"
+    }
+  }
+}

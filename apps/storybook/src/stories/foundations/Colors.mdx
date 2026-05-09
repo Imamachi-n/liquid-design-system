@@ -1,0 +1,102 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+OKLCH 色空間ベースのトークン体系。shadcn/ui 標準命名に追従し、Figma UI Kit の Variables と 1:1 で同期する。
+
+<style>{`
+  .lds-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-block: 16px;
+  }
+  .lds-swatch {
+    border: 1px solid oklch(0.922 0 0);
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 12px;
+  }
+  .lds-swatch-color {
+    height: 64px;
+  }
+  .lds-swatch-label {
+    padding: 8px 12px;
+    background: oklch(1 0 0);
+    color: oklch(0.145 0 0);
+  }
+  .lds-swatch-name { font-weight: 600; }
+`}</style>
+
+## Surface
+
+<div className="lds-swatch-grid">
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--background)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">background</div><div>--background</div></div>
+  </div>
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--foreground)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">foreground</div><div>--foreground</div></div>
+  </div>
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--card)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">card</div><div>--card</div></div>
+  </div>
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--popover)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">popover</div><div>--popover</div></div>
+  </div>
+</div>
+
+## Brand
+
+<div className="lds-swatch-grid">
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--primary)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">primary</div><div>--primary</div></div>
+  </div>
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--secondary)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">secondary</div><div>--secondary</div></div>
+  </div>
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--accent)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">accent</div><div>--accent</div></div>
+  </div>
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--muted)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">muted</div><div>--muted</div></div>
+  </div>
+</div>
+
+## Status
+
+<div className="lds-swatch-grid">
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--destructive)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">destructive</div><div>--destructive</div></div>
+  </div>
+</div>
+
+## Form & Border
+
+<div className="lds-swatch-grid">
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--border)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">border</div><div>--border</div></div>
+  </div>
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--input)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">input</div><div>--input</div></div>
+  </div>
+  <div className="lds-swatch">
+    <div className="lds-swatch-color" style={{ background: "var(--ring)" }} />
+    <div className="lds-swatch-label"><div className="lds-swatch-name">ring</div><div>--ring</div></div>
+  </div>
+</div>
+
+> ダークモードは Storybook ツールバーの Theme トグル (light / dark) で切り替え可能。

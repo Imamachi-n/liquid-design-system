@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "../tokens/src/styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@liquid/ui/components",
+    "ui": "@liquid/ui/components/ui",
+    "lib": "@liquid/ui/lib",
+    "hooks": "@liquid/ui/hooks",
+    "utils": "@liquid/ui/lib/utils"
+  },
+  "iconLibrary": "lucide"
+}

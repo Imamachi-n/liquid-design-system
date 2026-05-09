@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Patterns/Empty State" />
+
+# Empty State
+
+## 構成要素
+
+1. ピクトグラム / イラスト (任意)
+2. タイトル — 何が起きているかを 1 行で
+3. 説明文 — なぜ空なのか、どう解決するか
+4. 主要 CTA — その状態を解消するアクション
+
+## 配置ルール
+
+- 中央寄せ (`flex items-center justify-center`)、上下マージンは `py-12` 以上を目安。
+- アイコンは `size-10`〜`size-12`、`text-muted-foreground` カラー。
+- タイトルは `text-lg font-semibold`、説明は `text-sm text-muted-foreground`。
+
+## バリエーション
+
+- **First-time empty**: 「まだ何も登録されていません」 — 登録方法を導く CTA。
+- **Filtered empty**: 「条件に合致する項目がありません」 — 条件解除またはフィルタ調整の CTA。
+- **Error fallback**: 「読み込みに失敗しました」 — リトライ CTA + 補助テキスト。
+
+> 実装例: `Phase 5+` で Card / Icon コンポーネント追加後にサンプル React コンポーネントを差し込む。

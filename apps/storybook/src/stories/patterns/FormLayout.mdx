@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Patterns/Form Layout" />
+
+# Form Layout
+
+## 基本ルール
+
+- 1 カラム配置を基本とする。複数カラム化は画面幅 ≥ md (768px) かつ論理的にグルーピングできる場合のみ。
+- ラベル位置は **トップ揃え**。アクセシビリティと回り込みのバランスが良い。
+- フィールド間の間隔は `gap-4` (16px)、セクション区切りは `gap-8` (32px)。
+
+## 必須要素
+
+1. ラベル (Label)
+2. 入力 (Input / Select / Textarea)
+3. 補助テキスト (Helper text) — 必要に応じて
+4. エラーメッセージ — 状態 `aria-invalid="true"` と連動
+
+## アクション配置
+
+- 主要 CTA は **末尾に右寄せ** (`justify-end`)。Cancel と Submit を並べる場合は順に `secondary` → `default`。
+- モバイル幅では full-width で縦並び。
+
+> 実装例: `Phase 5+` で Input / Select コンポーネント追加後にここへサンプルコードを差し込む。

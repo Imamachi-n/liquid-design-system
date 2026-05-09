@@ -1,0 +1,26 @@
+{
+  "name": "@liquid/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": ["./src/styles/*.css"],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./globals.css": "./src/styles/globals.css",
+    "./theme.css": "./src/styles/theme.css"
+  },
+  "files": ["src"],
+  "scripts": {
+    "lint": "oxlint .",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf .turbo node_modules *.tsbuildinfo"
+  },
+  "devDependencies": {
+    "@liquid/tsconfig": "workspace:*",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}
